@@ -2,8 +2,7 @@ import type * as RDF from '@rdfjs/types';
 import { Parser as SparqlParser } from '@traqula/parser-sparql-1-2';
 import type { UpdateOperation } from '@traqula/rules-sparql-1-2';
 import { StreamParser } from 'n3';
-import { readableFromWeb } from 'readable-from-web';
-import type { Readable } from 'readable-stream';
+import { Readable } from 'readable-stream';
 import { type ISettings as ISparqlJsonParserArgs, SparqlJsonParser } from 'sparqljson-parse';
 import { type ISettings as ISparqlXmlParserArgs, SparqlXmlParser } from 'sparqlxml-parse';
 
@@ -349,7 +348,7 @@ export class SparqlEndpointFetcher {
       // Wrap WhatWG readable stream into a Node.js readable stream
       // If the body already is a Node.js stream (in the case of node-fetch), don't do explicit conversion.
       responseStream = <NodeJS.ReadableStream> (
-        isStream(httpResponse.body) ? httpResponse.body : readableFromWeb(httpResponse.body)
+        isStream(httpResponse.body) ? httpResponse.body : Readable.from(httpResponse.body)
       );
     }
 
