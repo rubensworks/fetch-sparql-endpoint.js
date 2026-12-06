@@ -1,6 +1,12 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+<a name="v7.4.1"></a>
+## [v7.4.1](https://github.com/rubensworks/fetch-sparql-endpoint.js/compare/v7.4.0...v7.4.1) - 2026-12-06
+
+### Fixed
+* [Revert "Remove readable-from-web and use Readable.from (#106)" (#107)](https://github.com/rubensworks/fetch-sparql-endpoint.js/commit/9d6732bcc5e367089c61e851d3f4751b05628040)
+
 <a name="v7.4.0"></a>
 ## [v7.4.0](https://github.com/rubensworks/fetch-sparql-endpoint.js/compare/v7.3.0...v7.4.0) - 2026-12-06
 
