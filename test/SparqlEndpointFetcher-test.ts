@@ -428,6 +428,24 @@ describe('SparqlEndpointFetcher', () => {
         );
       });
 
+      it('should cancel a web response body immediately when destroyed while a read is pending', async() => {
+        const cancel = jest.fn();
+        // Emits one chunk, and then never more, as an endpoint that is still evaluating a query.
+        const body = new ReadableStream({
+          start(controller) {
+            controller.enqueue(new TextEncoder().encode('{'));
+          },
+          pull: () => new Promise(() => {}),
+          cancel,
+        });
+        const fetcherThis = new SparqlEndpointFetcher({ fetch: () => Promise.resolve(new Response(body)) });
+        const [ , , stream ] = await fetcherThis.fetchRawStream(endpoint, querySelect, 'myacceptheader');
+        await new Promise(resolve => stream.once('data', resolve));
+        (<Readable> <unknown> stream).destroy();
+        await new Promise(resolve => setImmediate(resolve));
+        expect(cancel).toHaveBeenCalledTimes(1);
+      });
+
       describe('for an endpoint URL with a query string', () => {
         const endpointQs = 'https://example.org/query?slug=abc';
         const encodedQuery = 'SELECT%20*%20WHERE%20%7B%20%3Fs%20%3Fp%20%3Fo%20%7D';
